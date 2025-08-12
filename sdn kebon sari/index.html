@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Laporan Hasil Penjualan Kantin SDN Kebonsari 2 Malang</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+  <canvas id="chartCanvas" width="600" height="400" style="display:none;"></canvas>
+
+
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Laporan Hasil Penjualan Kantin SDN Kebonsari 2 Malang</h1>
+        <p class="muted">Isi Nama Kue, Jumlah, Harga Jual, dan Kue Terjual. Klik <strong>Simpan statistik</strong> untuk menyimpan versi laporan.</p>
+      </div>
+      <div class="controls">
+        <button id="btnAdd">Tambah kolum</button>
+        <button id="btnSnapshot">Simpan Statistik </button>
+      </div>
+    </header>
+
+    <section class="card">
+      <table id="report">
+        <thead>
+          <tr>
+            <th>Nama Kue</th>
+            <th>Jumlah Kue</th>
+            <th>Harga Jual (Rp)</th>
+            <th>Harga Beli (Rp)</th>
+            <th>Laba / pcs (Rp)</th>
+            <th>Kue Terjual</th>
+            <th>Sisa</th>
+            <th>Jumlah Laba (Rp)</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+        <tfoot>
+          <tr>
+            <td colspan="7" style="text-align:right;padding-right:14px;font-weight:700">Total Laba (Rp)</td>
+            <td id="totalLaba">0</td>
+            <td></td>
+          </tr>
+        </tfoot>
+      </table>
+    </section>
+
+<section class="card chart-section" style="margin-top: 30px;">
+  <h2>Grafik Laba Per Kue</h2>
+  <canvas id="chartLaba" width="800" height="400"></canvas>
+  <br />
+  <button id="btnDownloadChart">Download Chart</button>
+</section>
+
+    <section class="card history-card">
+      <div class="history-header">
+        <div>
+          <strong>History Statistik</strong>
+          <div class="small muted">Statistik menyimpan seluruh isi tabel saat itu (timestamp).</div>
+        </div>
+        <div class="right">
+          <button id="btnClearHistory" class="ghost">Hapus Semua History</button>
+          <button id="btnLoadLatest" class="ghost">Muat statistik Terakhir</button>
+        </div>
+      </div>
+
+      <div id="historyList" class="historic-list"></div>
+    </section>
+  </div>
+</body>
+</html>
